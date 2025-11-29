@@ -1,4 +1,4 @@
-// build.gradle.kts (Project level) — versi FINAL yang harus kamu pakai mulai sekarang
+// build.gradle.kts (Project level)
 
 plugins {
     id("com.android.application") version "8.7.2" apply false
@@ -13,7 +13,7 @@ allprojects {
     }
 }
 
-// Clean task tetap ada, tapi pakai cara yang benar
+// Task clean yang benar untuk Kotlin DSL
 tasks.register<Delete>("clean") {
     delete(rootProject.buildDir)
 }

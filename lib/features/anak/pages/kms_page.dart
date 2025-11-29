@@ -102,7 +102,6 @@ class _KMSPageState extends State<KMSPage> {
     );
   }
 
-
   Widget _buildChildHeader(AnakModel child, int ageInMonths) {
     return Container(
       margin: const EdgeInsets.all(16),

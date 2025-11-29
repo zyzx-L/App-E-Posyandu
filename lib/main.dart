@@ -36,15 +36,12 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Supabase.initialize(
-    url: 'https://zolcagddvvmaodoaofff.supabase.co',
-    anonKey:
-        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpvbGNhZ2RkdnZtYW9kb2FvZmZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4MjA0MTUsImV4cCI6MjA3OTM5NjQxNX0.FdopChU4U1CJ-ciNGXOxcWWzwc887TWCZCV2kNCURw8',
-
-    // Supabase v2.x --- Session otomatis tersimpan di Web
-    // persistSession: true (DEFAULT)
-    // autoRefreshToken: true (DEFAULT)
-    // localStorage: bawaan Web (DEFAULT)
-  );
+      url: 'https://zolcagddvvmaodoaofff.supabase.co',
+      anonKey:
+          'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpvbGNhZ2RkdnZtYW9kb2FvZmZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4MjA0MTUsImV4cCI6MjA3OTM5NjQxNX0.FdopChU4U1CJ-ciNGXOxcWWzwc887TWCZCV2kNCURw8',
+      authOptions: const FlutterAuthClientOptions(
+        authFlowType: AuthFlowType.pkce,
+      ));
 
   runApp(const EPosyanduApp());
 }

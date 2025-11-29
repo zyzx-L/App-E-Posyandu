@@ -46,8 +46,7 @@ class _JadwalImunisasiPageState extends State<JadwalImunisasiPage> {
     final Map<int, List<ImunisasiModel>> grouped = {};
 
     for (final record in records) {
-      final ageInMonths =
-          _calculateAgeInMonths(birthDate, record.scheduleDate);
+      final ageInMonths = _calculateAgeInMonths(birthDate, record.scheduleDate);
       grouped.putIfAbsent(ageInMonths, () => []).add(record);
     }
 
@@ -77,8 +76,7 @@ class _JadwalImunisasiPageState extends State<JadwalImunisasiPage> {
               return const Center(child: CircularProgressIndicator());
             }
 
-            if (snapshot.hasError ||
-                snapshot.data == null) {
+            if (snapshot.hasError || snapshot.data == null) {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(24),
@@ -109,8 +107,7 @@ class _JadwalImunisasiPageState extends State<JadwalImunisasiPage> {
                 }
 
                 final records = recordSnapshot.data ?? [];
-                final groupedRecords =
-                    _groupByAge(records, child.tanggalLahir);
+                final groupedRecords = _groupByAge(records, child.tanggalLahir);
 
                 return ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
@@ -212,8 +209,9 @@ class _JadwalImunisasiPageState extends State<JadwalImunisasiPage> {
   }
 
   Widget _buildImunisasiCard(ImunisasiModel item) {
-    final bool isDone = item.isCompleted ?? false;
-    final String formattedDate = DateFormat('dd MMM yyyy').format(item.scheduleDate);
+    final bool isDone = item.isCompleted;
+    final String formattedDate =
+        DateFormat('dd MMM yyyy').format(item.scheduleDate);
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6),

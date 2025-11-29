@@ -1,6 +1,3 @@
-// lib/features/auth/pages/role_page.dart
-// VERSI FINAL – TIDAK PERNAH ERROR LAGI (WEB + MOBILE)
-
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:myapp/features/bidan/pages/home_bidan_page.dart';
@@ -23,11 +20,9 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
     try {
       final supabase = Supabase.instance.client;
 
-      // INI CARA PALING AMAN & AKURAT DI TAHUN 2025
       final userResponse = await supabase.auth.getUser();
       final user = userResponse.user;
 
-      // Kalau user null = session beneran hilang / token expired
       if (user == null) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
@@ -40,20 +35,17 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
         return;
       }
 
-      // Simpan role ke tabel profiles
       await supabase.from('profiles').upsert(
         {
           'id': user.id,
           'role': role,
-          'updated_at': DateTime.now()
-              .toIso8601String(), // optional biar tau kapan diubah
+          'updated_at': DateTime.now().toIso8601String(),
         },
         onConflict: 'id',
       );
 
       if (!mounted) return;
 
-      // Berhasil → kasih notif hijau
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Peran "$role" berhasil dipilih!'),
@@ -61,7 +53,6 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
         ),
       );
 
-      // Langsung masuk ke home sesuai role
       if (role == 'bidan') {
         Navigator.pushAndRemoveUntil(
           context,
@@ -69,7 +60,6 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
           (route) => false,
         );
       } else {
-        // role == 'orangtua'
         Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (_) => const HomeOrangTuaPage()),
