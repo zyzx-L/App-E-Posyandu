@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter/foundation.dart';
 
 // ROUTES
 import 'package:myapp/features/routes/app_routes.dart';
@@ -32,17 +33,19 @@ import 'package:myapp/features/settings/pages/notification_page.dart';
 import 'package:myapp/features/settings/pages/about_eposyandu_page.dart';
 import 'package:myapp/features/profile/pages/edit_profile_page.dart';
 
-Future<void> main() async {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Supabase.initialize(
-      url: 'https://zolcagddvvmaodoaofff.supabase.co',
-      anonKey:
-          'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpvbGNhZ2RkdnZtYW9kb2FvZmZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4MjA0MTUsImV4cCI6MjA3OTM5NjQxNX0.FdopChU4U1CJ-ciNGXOxcWWzwc887TWCZCV2kNCURw8',
-      authOptions: const FlutterAuthClientOptions(
-        authFlowType: AuthFlowType.pkce,
-      ));
-
+    url: 'https://zolcagddvvmaodoaofff.supabase.co',
+    anonKey:
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpvbGNhZ2RkdnZtYW9kb2FvZmZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4MjA0MTUsImV4cCI6MjA3OTM5NjQxNX0.FdopChU4U1CJ-ciNGXOxcWWzwc887TWCZCV2kNCURw8',
+    authOptions: const FlutterAuthClientOptions(
+      authFlowType: AuthFlowType.pkce,
+      autoRefreshToken: true,
+    ),
+    debug: kDebugMode,
+  );
   runApp(const EPosyanduApp());
 }
 
@@ -64,12 +67,8 @@ class EPosyanduApp extends StatelessWidget {
         AppRoutes.login: (_) => const LoginPage(),
         AppRoutes.signup: (_) => const SignupPage(),
         AppRoutes.role: (_) => const RoleSelectionPage(),
-
-        // HOME
         AppRoutes.homeBidan: (_) => const HomeBidanPage(),
         AppRoutes.homeOrangtua: (_) => const HomeOrangTuaPage(),
-
-        // FEATURES
         AppRoutes.dataAnak: (_) => const DataAnakPage(),
         AppRoutes.kms: (_) => const KMSPage(),
         AppRoutes.jadwalImunisasi: (_) => const JadwalImunisasiPage(),
@@ -77,8 +76,6 @@ class EPosyanduApp extends StatelessWidget {
         AppRoutes.antrian: (_) => const AntrianPage(),
         AppRoutes.stokVitamin: (_) => const StokVitaminPage(),
         AppRoutes.edukasi: (_) => const EdukasiPage(),
-
-        // PROFILE & SETTINGS
         AppRoutes.profileOrangtua: (_) => const ProfileOrangTuaPage(),
         AppRoutes.profileBidan: (_) => const ProfileBidanPage(),
         AppRoutes.editProfile: (_) => const EditProfilePage(),
